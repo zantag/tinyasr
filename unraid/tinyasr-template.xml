@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>TinyASR-WebService</Name>
+  <Repository>ghcr.io/zantag/tinyasr:latest</Repository>
+  <Registry>https://ghcr.io/zantag/tinyasr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/zantag/tinyasr/issues</Support>
+  <Project>https://github.com/zantag/tinyasr</Project>
+  <Overview>
+    TinyASR WebService - Lightweight speech recognition API using TinyASR models.
+    
+    Compatible with Bazarr for automatic subtitle generation. Provides OpenAI-compatible API endpoint for audio transcription with support for 8 languages and automatic language detection.
+    
+    Features:
+    - Multi-language ASR (English, German, French, Spanish, Russian, Bulgarian, Japanese, Chinese)
+    - Automatic language detection
+    - OpenAI-compatible API
+    - SRT/VTT subtitle generation
+    - CPU-only processing (no GPU required)
+    
+    Default port: 9000
+    WebUI: http://[IP]:9000/docs
+  </Overview>
+  <Category>MediaApp:Other Tools:</Category>
+  <WebUI>http://[IP]:[PORT:9000]/docs</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/zantag/tinyasr/main/unraid/tinyasr-template.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/zantag/tinyasr/main/.github/icon.png</Icon>
+  <ExtraParams>--health-cmd="curl -f http://localhost:9000/health || exit 1" --health-interval=30s --health-timeout=10s --health-retries=3</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1735478400</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="9000" Default="9000" Mode="tcp" Description="Web interface port for TinyASR API" Type="Port" Display="always" Required="true" Mask="false">9000</Config>
+  <Config Name="Models Directory" Target="/app/models" Default="/mnt/user/appdata/tinyasr/models" Mode="rw" Description="Directory where TinyASR models are stored (auto-downloaded on first run)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tinyasr/models</Config>
+  <Config Name="Config Directory" Target="/config" Default="/mnt/user/appdata/tinyasr/config" Mode="rw" Description="Optional configuration directory" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/tinyasr/config</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for file permissions" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for file permissions" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Timezone" Target="TZ" Default="Europe/Sofia" Mode="" Description="Container timezone" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Sofia</Config>
+  <Config Name="Log Level" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Logging level (DEBUG, INFO, WARNING, ERROR)" Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+  <Config Name="Default Language" Target="DEFAULT_LANGUAGE" Default="en" Mode="" Description="Default language when auto-detect is disabled (en, de, fr, es, ru, bg, ja, zh)" Type="Variable" Display="advanced" Required="false" Mask="false">en</Config>
+  <Config Name="Enable Language Detection" Target="ENABLE_LANGUAGE_DETECTION" Default="true" Mode="" Description="Enable automatic language detection" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Max Audio Duration" Target="MAX_AUDIO_DURATION" Default="600" Mode="" Description="Maximum audio duration in seconds (600 = 10 minutes)" Type="Variable" Display="advanced" Required="false" Mask="false">600</Config>
+  <Config Name="Max Workers" Target="MAX_WORKERS" Default="4" Mode="" Description="Number of worker threads for processing" Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="Model Idle Timeout" Target="MODEL_IDLE_TIMEOUT" Default="300" Mode="" Description="Seconds before unloading idle models (0 = never unload)" Type="Variable" Display="advanced" Required="false" Mask="false">300</Config>
+</Container>

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  tinyasr:
+    image: ghcr.io/zantag/tinyasr:latest
+    container_name: tinyasr-webservice
+    hostname: tinyasr
+    ports:
+      - "9000:9000"
+    environment:
+      - PUID=99                        # Unraid default user ID
+      - PGID=100                       # Unraid default group ID
+      - TZ=Europe/Sofia                # Your timezone
+      - HOST=0.0.0.0
+      - PORT=9000
+      - LOG_LEVEL=INFO
+      - MODEL_PATH=/app/models
+      - DEFAULT_LANGUAGE=en
+      - SUPPORTED_LANGUAGES=en,de,fr,es,ru,bg,ja,zh
+      - MAX_AUDIO_DURATION=600
+      - ENABLE_LANGUAGE_DETECTION=true
+      - MAX_WORKERS=4
+      - MODEL_IDLE_TIMEOUT=300
+    volumes:
+      # Models directory - will auto-download on first run
+      - /mnt/user/appdata/tinyasr/models:/app/models
+      # Optional: custom config
+      - /mnt/user/appdata/tinyasr/config:/config
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "net.unraid.docker.icon=https://raw.githubusercontent.com/zantag/tinyasr/main/.github/icon.png"
+      - "net.unraid.docker.webui=http://[IP]:[PORT:9000]"
+      - "net.unraid.docker.managed=composeman"
+
+networks:
+  default:
+    name: tinyasr-network
