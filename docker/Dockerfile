@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for TinyASR WebService
 # Stage 1: Rust builder - compile libtinyasr.so
-FROM rust:1.75-slim AS rust-builder
+FROM rust:1.100-slim AS rust-builder
 
 WORKDIR /build
 
