@@ -18,7 +18,7 @@ WORKDIR /build/tinyasr
 RUN cargo build --release --features c-api
 
 # Stage 2: Python environment with models
-FROM python:3.11-slim AS final
+FROM python:3.15-slim AS final
 
 WORKDIR /app
 
