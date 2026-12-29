@@ -31,7 +31,8 @@ htmlcov/
 Thumbs.db
 
 # Project specific
-models/
+models/                    # Downloaded TinyASR models
+!app/models/              # But keep Python models package
 *.bin
 *.onnx
 libtinyasr.*
